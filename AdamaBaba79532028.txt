@@ -1,0 +1,757 @@
+NAME: Adama Baba
+ID: 79532028
+COHORT: B
+
+
+MariaDB [(none)]> select @@hostname;
++------------+
+| @@hostname |
++------------+
+| Adama      |
++------------+
+1 row in set (0.001 sec)
+
+MariaDB [(none)]> create database DVD;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> use DVD;
+Database changed
+MariaDB [DVD]> create table MEMBERSHIP(MEM_NUM VARCHAR(30) PRIMARY KEY, MEM_FNAME VARCHAR(30), MEM_LNAME VARCHAR(30), MEM_STREET VARCHAR(30), MEM_CITY VARCHAR(30), MEM_STATE VARCHAR(30), MEM_ZIP VARCHAR(30), MEM_BALANCE INT);
+Query OK, 0 rows affected (0.030 sec)
+
+--Question 1
+MariaDB [DVD]> CREATE TABLE RENTAL(RENT_NUM VARCHAR(20) PRIMARY KEY, RENT_DATE DATE, MEM_NUM VARCHAR(20), FOREIGN KEY (MEM_NUM) REFERENCES MEMBERSHIP(MEM_NUM));
+Query OK, 0 rows affected (0.034 sec)
+
+MariaDB [DVD]> CREATE TABLE PRICE(PRICE_CODE VARCHAR(10) PRIMARY KEY, PRICE_DESCRIPTION VARCHAR(20), PRICE_RENTFEE INT, PRICE_DAILYLATEFEE INT);
+Query OK, 0 rows affected (0.033 sec)
+
+MariaDB [DVD]> CREATE TABLE MOVIE(MOVIE_NUM VARCHAR(20) PRIMARY KEY, MOVIE_TITLE VARCHAR(30), MOVIE_YEAR VARCHAR(20), MOVIE_COST INT, MOVIE_GENRE VARCHAR(30), PRICE_CODE VARCHAR(10), FOREIGN KEY (PRICE_CODE) REFERENCES PRICE(PRICE_CODE));
+Query OK, 0 rows affected (0.032 sec)
+
+MariaDB [DVD]> CREATE TABLE VIDEO(VID_NUM VARCHAR(20) PRIMARY KEY, VID_INDATE DATE, MOVIE_NUM VARCHAR(20), FOREIGN KEY (MOVIE_NUM) REFERENCES MOVIE(MOVIE_NUM));
+Query OK, 0 rows affected (0.030 sec)
+
+MariaDB [DVD]> CREATE TABLE DETAILRENTAL(RENT_NUM VARCHAR(20), VID_NUM VARCHAR(20), DETAIL_FEE DOUBLE, DETAIL_DUEDATE DATE, DETAIL_RETURNDATE DATE, DETAIL_DAILYLATEFEE INT, PRIMARY KEY(RENT_NUM, VID_NUM), FOREIGN KEY (RENT_NUM) REFERENCES RENTAL(RENT_NUM), FOREIGN KEY (VID_NUM) REFERENCES VIDEO(VID_NUM));
+Query OK, 0 rows affected (0.045 sec)
+
+MariaDB [DVD]> SHOW TABLES;
++---------------+
+| Tables_in_dvd |
++---------------+
+| detailrental  |
+| membership    |
+| movie         |
+| price         |
+| rental        |
+| video         |
++---------------+
+6 rows in set (0.018 sec)
+
+--Question 2
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("102", "Tami", "Dawson", "2632 Takli Circle", "Norene", "TN", "37136", 11);
+Query OK, 1 row affected (0.053 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("103", "Curt", "Knight", "4025 Cornell Court", "Flatgap", "KY", "41219", 6);
+Query OK, 1 row affected (0.007 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("104", "Jamal", "Melendez", "788 East 145th Avenue", "Quebeck", "TN", "38579", 0);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("105", "Iva", "Mcclain", "6045 Musket Ball Circle", "Summit", "KY", "42783", 15);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("106", "Miranda", "Parks", "4469 Maxwell Place", "Germantown", "TN", "38183", 0);
+Query OK, 1 row affected (0.028 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("107", "Rosario", "Elliott", "7578 Danner Avenue", "Columbia", "TN", "38402", 5);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("108", "Mattie", "Guy", "4390 Evergreen Street", "Lily", "KY", "40740", 0);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("109", "Clint", "Ochoa", "1711 Elm Street", "Greeneville", "TN", "37745", 10);
+Query OK, 1 row affected (0.028 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("110", "Lewis", "Rosales", "4524 Southwind Circle", "Council", "TN", "38326", 0);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("111", "Stacy", "Mann", "2789 East Cook Avenue", "Murfreesboro", "TN", "37132", 8);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("112", "Luis", "Trujillo", "7267 Melvin Avenue", "Heiskell", "TN", "37754", 3);
+Query OK, 1 row affected (0.030 sec)
+
+MariaDB [DVD]> INSERT INTO MEMBERSHIP VALUES("113", "Minnie", "Gonzales", "6430 Vasili Drive", "Williston", "TN", "38076", 0);
+Query OK, 1 row affected (0.028 sec)
+
+MariaDB [DVD]> select * from MEMBERSHIP;
++---------+-----------+-----------+-------------------------+--------------+-----------+---------+-------------+
+| MEM_NUM | MEM_FNAME | MEM_LNAME | MEM_STREET              | MEM_CITY     | MEM_STATE | MEM_ZIP | MEM_BALANCE |
++---------+-----------+-----------+-------------------------+--------------+-----------+---------+-------------+
+| 102     | Tami      | Dawson    | 2632 Takli Circle       | Norene       | TN        | 37136   |          11 |
+| 103     | Curt      | Knight    | 4025 Cornell Court      | Flatgap      | KY        | 41219   |           6 |
+| 104     | Jamal     | Melendez  | 788 East 145th Avenue   | Quebeck      | TN        | 38579   |           0 |
+| 105     | Iva       | Mcclain   | 6045 Musket Ball Circle | Summit       | KY        | 42783   |          15 |
+| 106     | Miranda   | Parks     | 4469 Maxwell Place      | Germantown   | TN        | 38183   |           0 |
+| 107     | Rosario   | Elliott   | 7578 Danner Avenue      | Columbia     | TN        | 38402   |           5 |
+| 108     | Mattie    | Guy       | 4390 Evergreen Street   | Lily         | KY        | 40740   |           0 |
+| 109     | Clint     | Ochoa     | 1711 Elm Street         | Greeneville  | TN        | 37745   |          10 |
+| 110     | Lewis     | Rosales   | 4524 Southwind Circle   | Council      | TN        | 38326   |           0 |
+| 111     | Stacy     | Mann      | 2789 East Cook Avenue   | Murfreesboro | TN        | 37132   |           8 |
+| 112     | Luis      | Trujillo  | 7267 Melvin Avenue      | Heiskell     | TN        | 37754   |           3 |
+| 113     | Minnie    | Gonzales  | 6430 Vasili Drive       | Williston    | TN        | 38076   |           0 |
++---------+-----------+-----------+-------------------------+--------------+-----------+---------+-------------+
+12 rows in set (0.028 sec)
+
+MariaDB [DVD]>  INSERT INTO RENTAL VALUES(1001, '2016-03-01', 103);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]>  INSERT INTO RENTAL VALUES(1002, '2016-03-01', 105);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]> INSERT INTO RENTAL VALUES(1003, '2016-03-02', 102);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]>  INSERT INTO RENTAL VALUES(1004, '2016-03-02', 110);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DVD]>  INSERT INTO RENTAL VALUES(1005, '2016-03-02', 111);
+Query OK, 1 row affected (0.028 sec)
+
+MariaDB [DVD]> INSERT INTO RENTAL VALUES(1006, '2016-03-02', 107);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO RENTAL VALUES(1007, '2016-03-02', 104);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO RENTAL VALUES(1008, '2016-03-03', 105);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]>  INSERT INTO RENTAL VALUES(1009, '2016-03-03', 111);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO PRICE VALUES (1, 'Standard', 2.0, 1.0);
+Query OK, 1 row affected (0.006 sec)
+
+MariaDB [DVD]> INSERT INTO PRICE VALUES (2, 'New Release', 3.5, 3.0);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO PRICE VALUES (3, 'Discount', 1.5, 1.0);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO PRICE VALUES (4, 'Weekly Special', 1.0, 0.5);
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [DVD]> select * from price;
++------------+-------------------+---------------+--------------------+
+| PRICE_CODE | PRICE_DESCRIPTION | PRICE_RENTFEE | PRICE_DAILYLATEFEE |
++------------+-------------------+---------------+--------------------+
+| 1          | Standard          |             2 |                  1 |
+| 2          | New Release       |             4 |                  3 |
+| 3          | Discount          |             2 |                  1 |
+| 4          | Weekly Special    |             1 |                  1 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.003 sec)
+
+MariaDB [DVD]> ALTER TABLE price MODIFY COLUMN PRICE_RENTFEE double;
+Query OK, 4 rows affected (0.020 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [DVD]> delete from price;
+Query OK, 4 rows affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO PRICE VALUES (1, 'Standard', 2.0, 1.0);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO PRICE VALUES (2, 'New Release', 3.5, 3.0);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]>  INSERT INTO PRICE VALUES (3, 'Discount', 1.5, 1.0);
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [DVD]>  INSERT INTO PRICE VALUES (4, 'Weekly Special', 1.0, 0.5);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> select * from price;
++------------+-------------------+---------------+--------------------+
+| PRICE_CODE | PRICE_DESCRIPTION | PRICE_RENTFEE | PRICE_DAILYLATEFEE |
++------------+-------------------+---------------+--------------------+
+| 1          | Standard          |             2 |                  1 |
+| 2          | New Release       |           3.5 |                  3 |
+| 3          | Discount          |           1.5 |                  1 |
+| 4          | Weekly Special    |             1 |                  1 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [dvd]> select Rent_Num, Date_Format(Rent_Date, '%d-%b-%y') As Rent_Date, Mem_Num from Rental;
++----------+-----------+---------+
+| Rent_Num | Rent_Date | Mem_Num |
++----------+-----------+---------+
+| 1001     | 01-Mar-16 | 103     |
+| 1002     | 01-Mar-16 | 105     |
+| 1003     | 02-Mar-16 | 102     |
+| 1004     | 02-Mar-16 | 110     |
+| 1005     | 02-Mar-16 | 111     |
+| 1006     | 02-Mar-16 | 107     |
+| 1007     | 02-Mar-16 | 104     |
+| 1008     | 03-Mar-16 | 105     |
+| 1009     | 03-Mar-16 | 111     |
++----------+-----------+---------+
+9 rows in set (0.001 sec)
+
+MariaDB [DVD]>  ALTER TABLE movie MODIFY COLUMN  MOVIE_COST double;
+Query OK, 0 rows affected (0.014 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1234, 'The Cesar Family Christmas', 2014, 39.95, 'FAMILY', 2);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [DVD]>  INSERT INTO MOVIE VALUES (1235, 'Smokey Mountain Wildlife', 2011, 59.95, 'ACTION', 1);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1236, 'Richard Goodhope', 2015, 59.95, 'DRAMA', 2);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1237, 'Beatnik Fever', 2014, 29.95, 'COMEDY', 2);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1238, 'Constant Companion', 2015, 89.95, 'DRAMA', NULL);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1239, 'Where Hope Dies', 2005, 25.49, 'DRAMA', 3);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1245, 'Time to Burn', 2012, 45.49, 'ACTION', 1);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO MOVIE VALUES (1246, 'What He Doesn''t Know', 2013, 58.29, 'COMEDY', 1);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> select * from movie;
++-----------+----------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE                | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+----------------------------+------------+------------+-------------+------------+
+| 1234      | The Cesar Family Christmas | 2014       |      39.95 | FAMILY      | 2          |
+| 1235      | Smokey Mountain Wildlife   | 2011       |      59.95 | ACTION      | 1          |
+| 1236      | Richard Goodhope           | 2015       |      59.95 | DRAMA       | 2          |
+| 1237      | Beatnik Fever              | 2014       |      29.95 | COMEDY      | 2          |
+| 1238      | Constant Companion         | 2015       |      89.95 | DRAMA       | NULL       |
+| 1239      | Where Hope Dies            | 2005       |      25.49 | DRAMA       | 3          |
+| 1245      | Time to Burn               | 2012       |      45.49 | ACTION      | 1          |
+| 1246      | What He Doesn't Know       | 2013       |      58.29 | COMEDY      | 1          |
++-----------+----------------------------+------------+------------+-------------+------------+
+8 rows in set (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (54321, '2015-06-18', 1234);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (54324, '2015-06-18', 1234);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (54325, '2015-06-18', 1234);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (34341, '2014-01-22', 1235);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (34342, '2014-01-22', 1235);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (34366, '2016-03-02', 1236);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (34367, '2016-03-02', 1236);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (34368, '2016-03-02', 1236);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (34369, '2016-03-02', 1236);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (44392, '2015-10-21', 1237);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (44397, '2015-10-21', 1237);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (59237, '2016-02-14', 1237);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (61388, '2014-01-25', 1239);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (61353, '2013-01-28', 1245);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (61354, '2013-01-28', 1245);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (61367, '2015-07-30', 1246);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO VIDEO VALUES (61369, '2015-07-30', 1246);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [dvd]> select Vid_Num, Date_Format(Vid_Indate, '%d-%b-%y') As Vid_Indate, Movie_Num from Video;
++---------+------------+-----------+
+| Vid_Num | Vid_Indate | Movie_Num |
++---------+------------+-----------+
+| 34341   | 22-Jan-14  | 1235      |
+| 34342   | 22-Jan-14  | 1235      |
+| 34366   | 02-Mar-16  | 1236      |
+| 34367   | 02-Mar-16  | 1236      |
+| 34368   | 02-Mar-16  | 1236      |
+| 34369   | 02-Mar-16  | 1236      |
+| 44392   | 21-Oct-15  | 1237      |
+| 44397   | 21-Oct-15  | 1237      |
+| 54321   | 18-Jun-15  | 1234      |
+| 54324   | 18-Jun-15  | 1234      |
+| 54325   | 18-Jun-15  | 1234      |
+| 59237   | 14-Feb-16  | 1237      |
+| 61353   | 28-Jan-13  | 1245      |
+| 61354   | 28-Jan-13  | 1245      |
+| 61367   | 30-Jul-15  | 1246      |
+| 61369   | 30-Jul-15  | 1246      |
+| 61388   | 25-Jan-14  | 1239      |
++---------+------------+-----------+
+17 rows in set (0.002 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1001,61353,2,'2016-03-04','2016-03-03',1);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1002,59237,3.5,'2016-03-04','2016-03-04',3);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1003,54325,3.5,'2016-03-04','2016-03-09',3);
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1003,61369,2,'2016-03-06','2016-03-09',1);
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1003,61388,0,'2016-03-06','2016-03-09',1);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1004,44392,3.5,'2016-03-05','2016-03-07',3);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1004,34367,3.5,'2016-03-05','2016-03-07',3);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1004,34341,2,'2016-03-07','2016-03-07',1);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1005,34342,2,'2016-03-07','2016-03-05',1);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1005,44397,3.5,'2016-03-05','2016-03-05',3);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1006,34366,3.5,'2016-03-05','2016-03-04',3);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1006,61367,2,'2016-03-07',NULL,1);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1007,34368,3.5,'2016-03-05',NULL,3);
+Query OK, 1 row affected (0.006 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1008,34369,3.5,'2016-03-05','2016-03-05',3);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1009,54324,3.5,'2016-03-05',NULL,3);
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [DVD]> INSERT INTO DETAILRENTAL VALUES(1001,34366,3.5,'2016-03-04','2016-03-02',3);
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [dvd]> select Rent_Num, Vid_Num, Detail_Fee, Date_Format(Detail_DueDate, '%d-%b-%y') As Detail_DueDate, Date_Format(Detail_returnDate, '%d-%b-%y') As Detil_ReturnDate, Detail_Dailylatefee from detailrental;
++----------+---------+------------+----------------+------------------+---------------------+
+| Rent_Num | Vid_Num | Detail_Fee | Detail_DueDate | Detil_ReturnDate | Detail_Dailylatefee |
++----------+---------+------------+----------------+------------------+---------------------+
+| 1001     | 34342   |          2 | 04-Mar-16      | 02-Mar-16        |                   1 |
+| 1001     | 34366   |        3.5 | 04-Mar-16      | 02-Mar-16        |                   3 |
+| 1001     | 61353   |          2 | 04-Mar-16      | 03-Mar-16        |                   1 |
+| 1002     | 59237   |        3.5 | 04-Mar-16      | 04-Mar-16        |                   3 |
+| 1003     | 54325   |        3.5 | 04-Mar-16      | 09-Mar-16        |                   3 |
+| 1003     | 61369   |          2 | 06-Mar-16      | 09-Mar-16        |                   1 |
+| 1003     | 61388   |          0 | 06-Mar-16      | 09-Mar-16        |                   1 |
+| 1004     | 34341   |          2 | 07-Mar-16      | 07-Mar-16        |                   1 |
+| 1004     | 34367   |        3.5 | 05-Mar-16      | 07-Mar-16        |                   3 |
+| 1004     | 44392   |        3.5 | 05-Mar-16      | 07-Mar-16        |                   3 |
+| 1005     | 34342   |          2 | 07-Mar-16      | 05-Mar-16        |                   1 |
+| 1005     | 44397   |        3.5 | 05-Mar-16      | 05-Mar-16        |                   3 |
+| 1006     | 34366   |        3.5 | 05-Mar-16      | 04-Mar-16        |                   3 |
+| 1006     | 61367   |          2 | 07-Mar-16      | NULL             |                   1 |
+| 1007     | 34368   |        3.5 | 05-Mar-16      | NULL             |                   3 |
+| 1008     | 34369   |        3.5 | 05-Mar-16      | 05-Mar-16        |                   3 |
+| 1009     | 54324   |        3.5 | 05-Mar-16      | NULL             |                   3 |
++----------+---------+------------+----------------+------------------+---------------------+
+17 rows in set (0.001 sec)
+
+--Question 3
+MariaDB [DVD]> select * from movie where movie_num = 1245;
++-----------+--------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE  | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------+------------+------------+-------------+------------+
+| 1245      | Time to Burn | 2012       |      45.49 | ACTION      | 1          |
++-----------+--------------+------------+------------+-------------+------------+
+1 row in set (0.073 sec)
+
+MariaDB [dvd]> update movie set  MOVIE_YEAR = "2010" where movie_num = 1245;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [dvd]> select * from movie where movie_num = 1245;
++-----------+--------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE  | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------+------------+------------+-------------+------------+
+| 1245      | Time to Burn | 2010       |      45.49 | ACTION      | 1          |
++-----------+--------------+------------+------------+-------------+------------+
+1 row in set (0.001 sec)
+
+--Question 4
+MariaDB [dvd]> select * from movie where movie_genre = "ACTION";
++-----------+--------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE              | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------------------+------------+------------+-------------+------------+
+| 1235      | Smokey Mountain Wildlife | 2011       |      59.95 | ACTION      | 1          |
+| 1245      | Time to Burn             | 2010       |      45.49 | ACTION      | 1          |
++-----------+--------------------------+------------+------------+-------------+------------+
+2 rows in set (0.006 sec)
+
+MariaDB [dvd]> update movie set price_code = "3" where movie_genre = "ACTION";
+Query OK, 2 rows affected (0.005 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+MariaDB [dvd]> select * from movie where movie_genre = "ACTION";
++-----------+--------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE              | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------------------+------------+------------+-------------+------------+
+| 1235      | Smokey Mountain Wildlife | 2011       |      59.95 | ACTION      | 3          |
+| 1245      | Time to Burn             | 2010       |      45.49 | ACTION      | 3          |
++-----------+--------------------------+------------+------------+-------------+------------+
+2 rows in set (0.004 sec)
+
+--Question 5
+MariaDB [dvd]> select price_rentfee from price;
++---------------+
+| price_rentfee |
++---------------+
+|             2 |
+|           3.5 |
+|           1.5 |
+|             1 |
++---------------+
+4 rows in set (0.001 sec)
+
+MariaDB [dvd]> update price set price_rentfee = price_rentfee + 0.50;
+Query OK, 4 rows affected (0.005 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+MariaDB [dvd]> select price_rentfee from price;
++---------------+
+| price_rentfee |
++---------------+
+|           2.5 |
+|             4 |
+|             2 |
+|           1.5 |
++---------------+
+4 rows in set (0.000 sec)
+
+--Question 6
+MariaDB [dvd]> select Movie_Title, Movie_Year, Movie_Genre from movie;
++----------------------------+------------+-------------+
+| Movie_Title                | Movie_Year | Movie_Genre |
++----------------------------+------------+-------------+
+| The Cesar Family Christmas | 2014       | FAMILY      |
+| Smokey Mountain Wildlife   | 2011       | ACTION      |
+| Richard Goodhope           | 2015       | DRAMA       |
+| Beatnik Fever              | 2014       | COMEDY      |
+| Constant Companion         | 2015       | DRAMA       |
+| Where Hope Dies            | 2005       | DRAMA       |
+| Time to Burn               | 2010       | ACTION      |
+| What He Doesn't Know       | 2013       | COMEDY      |
++----------------------------+------------+-------------+
+8 rows in set (0.000 sec)
+
+--Question 7
+MariaDB [dvd]> select Movie_Year, Movie_Title, Movie_Cost from movie ORDER BY movie_year DESC;
++------------+----------------------------+------------+
+| Movie_Year | Movie_Title                | Movie_Cost |
++------------+----------------------------+------------+
+| 2015       | Richard Goodhope           |      59.95 |
+| 2015       | Constant Companion         |      89.95 |
+| 2014       | The Cesar Family Christmas |      39.95 |
+| 2014       | Beatnik Fever              |      29.95 |
+| 2013       | What He Doesn't Know       |      58.29 |
+| 2011       | Smokey Mountain Wildlife   |      59.95 |
+| 2010       | Time to Burn               |      45.49 |
+| 2005       | Where Hope Dies            |      25.49 |
++------------+----------------------------+------------+
+8 rows in set (0.007 sec)
+
+--Question 8
+MariaDB [dvd]> select Movie_Title, Movie_Year, Movie_genre from movie order by Movie_Genre asc, Movie_Year desc;
++----------------------------+------------+-------------+
+| Movie_Title                | Movie_Year | Movie_genre |
++----------------------------+------------+-------------+
+| Smokey Mountain Wildlife   | 2011       | ACTION      |
+| Time to Burn               | 2010       | ACTION      |
+| Beatnik Fever              | 2014       | COMEDY      |
+| What He Doesn't Know       | 2013       | COMEDY      |
+| Richard Goodhope           | 2015       | DRAMA       |
+| Constant Companion         | 2015       | DRAMA       |
+| Where Hope Dies            | 2005       | DRAMA       |
+| The Cesar Family Christmas | 2014       | FAMILY      |
++----------------------------+------------+-------------+
+8 rows in set (0.005 sec)
+
+--Question 9
+MariaDB [dvd]> SELECT MOVIE_NUM, MOVIE_TITLE, PRICE_CODE FROM MOVIE WHERE MOVIE_TITLE LIKE 'R%';
++-----------+------------------+------------+
+| MOVIE_NUM | MOVIE_TITLE      | PRICE_CODE |
++-----------+------------------+------------+
+| 1236      | Richard Goodhope | 2          |
++-----------+------------------+------------+
+1 row in set (0.005 sec)
+
+--Question 10
+MariaDB [dvd]> select Movie_Title, Movie_Year, Movie_Cost from movie where Movie_Title like '%hope%';
++------------------+------------+------------+
+| Movie_Title      | Movie_Year | Movie_Cost |
++------------------+------------+------------+
+| Richard Goodhope | 2015       |      59.95 |
+| Where Hope Dies  | 2005       |      25.49 |
++------------------+------------+------------+
+2 rows in set (0.001 sec)
+
+--Question 11
+MariaDB [dvd]> select Movie_Title, Movie_Year, Movie_Genre from movie where Movie_Genre = "ACTION";
++--------------------------+------------+-------------+
+| Movie_Title              | Movie_Year | Movie_Genre |
++--------------------------+------------+-------------+
+| Smokey Mountain Wildlife | 2011       | ACTION      |
+| Time to Burn             | 2010       | ACTION      |
++--------------------------+------------+-------------+
+2 rows in set (0.001 sec)
+
+--Question 12
+MariaDB [dvd]> select Movie_Num, Movie_Title, Movie_Cost from movie where Movie_Cost > 40;
++-----------+--------------------------+------------+
+| Movie_Num | Movie_Title              | Movie_Cost |
++-----------+--------------------------+------------+
+| 1235      | Smokey Mountain Wildlife |      59.95 |
+| 1236      | Richard Goodhope         |      59.95 |
+| 1238      | Constant Companion       |      89.95 |
+| 1245      | Time to Burn             |      45.49 |
+| 1246      | What He Doesn't Know     |      58.29 |
++-----------+--------------------------+------------+
+5 rows in set (0.005 sec)
+
+--Question 13
+MariaDB [dvd]> select Movie_Num, Movie_Title, Movie_Cost, Movie_Genre from movie where (Movie_Genre = "ACTION" OR Movie_Genre = "COMEDY") AND Movie_Cost < 50 ORDER BY Movie_Genre asc;
++-----------+---------------+------------+-------------+
+| Movie_Num | Movie_Title   | Movie_Cost | Movie_Genre |
++-----------+---------------+------------+-------------+
+| 1245      | Time to Burn  |      45.49 | ACTION      |
+| 1237      | Beatnik Fever |      29.95 | COMEDY      |
++-----------+---------------+------------+-------------+
+2 rows in set (0.006 sec)
+
+--Question 14
+MariaDB [dvd]> select Mem_Num, Mem_FName, Mem_LName, Mem_Street, Mem_State, Mem_Balance from membership where Mem_State = "TN" AND Mem_Balance < 5 AND Mem_Street like '%Avenue';
++---------+-----------+-----------+-----------------------+-----------+-------------+
+| Mem_Num | Mem_FName | Mem_LName | Mem_Street            | Mem_State | Mem_Balance |
++---------+-----------+-----------+-----------------------+-----------+-------------+
+| 104     | Jamal     | Melendez  | 788 East 145th Avenue | TN        |           0 |
+| 112     | Luis      | Trujillo  | 7267 Melvin Avenue    | TN        |           3 |
++---------+-----------+-----------+-----------------------+-----------+-------------+
+2 rows in set (0.001 sec)
+
+--Question 15
+MariaDB [dvd]> select Movie_Genre, count(*) As Number_of_Movies from movie group by Movie_Genre;
++-------------+------------------+
+| Movie_Genre | Number_of_Movies |
++-------------+------------------+
+| ACTION      |                2 |
+| COMEDY      |                2 |
+| DRAMA       |                3 |
+| FAMILY      |                1 |
++-------------+------------------+
+4 rows in set (0.030 sec)
+
+--Question 16
+MariaDB [dvd]> select ROUND(AVG(Movie_Cost), 4) As Average_Movie_Cost from movie;
++--------------------+
+| Average_Movie_Cost |
++--------------------+
+|            51.1275 |
++--------------------+
+1 row in set (0.001 sec)
+
+--Question 17
+MariaDB [dvd]> select Movie_Genre, ROUND(AVG(Movie_Cost), 2) from movie group by Movie_Genre;
++-------------+---------------------------+
+| Movie_Genre | ROUND(AVG(Movie_Cost), 2) |
++-------------+---------------------------+
+| ACTION      |                     52.72 |
+| COMEDY      |                     44.12 |
+| DRAMA       |                     58.46 |
+| FAMILY      |                     39.95 |
++-------------+---------------------------+
+4 rows in set (0.032 sec)
+
+--Question 18
+MariaDB [dvd]> select Movie_Title, Movie_Genre, Price_Description, Price_Rentfee from movie JOIN Price ON Movie.Price_Code = Price.Price_Code;
++----------------------------+-------------+-------------------+---------------+
+| Movie_Title                | Movie_Genre | Price_Description | Price_Rentfee |
++----------------------------+-------------+-------------------+---------------+
+| The Cesar Family Christmas | FAMILY      | New Release       |             4 |
+| Smokey Mountain Wildlife   | ACTION      | Discount          |             2 |
+| Richard Goodhope           | DRAMA       | New Release       |             4 |
+| Beatnik Fever              | COMEDY      | New Release       |             4 |
+| Where Hope Dies            | DRAMA       | Discount          |             2 |
+| Time to Burn               | ACTION      | Discount          |             2 |
+| What He Doesn't Know       | COMEDY      | Standard          |           2.5 |
++----------------------------+-------------+-------------------+---------------+
+7 rows in set (0.030 sec)
+
+--Question 19
+MariaDB [dvd]> select Movie_Genre, AVG(Price_Rentfee) As "Average Rental Fee" from movie JOIN Price ON movie.Price_Code = Price.Price_Code group by Movie_Genre;
++-------------+--------------------+
+| Movie_Genre | Average Rental Fee |
++-------------+--------------------+
+| ACTION      |                  2 |
+| COMEDY      |               3.25 |
+| DRAMA       |                  3 |
+| FAMILY      |                  4 |
++-------------+--------------------+
+4 rows in set (0.002 sec)
+
+--Question 20
+MariaDB [dvd]> select Movie_Title, ROUND(Movie_Cost/Price_Rentfee, 2) As "Breakeven Rentals" from movie JOIN Price ON movie.Price_Code = Price.Price_Code;
++----------------------------+-------------------+
+| Movie_Title                | Breakeven Rentals |
++----------------------------+-------------------+
+| The Cesar Family Christmas |              9.99 |
+| Smokey Mountain Wildlife   |             29.98 |
+| Richard Goodhope           |             14.99 |
+| Beatnik Fever              |              7.49 |
+| Where Hope Dies            |             12.74 |
+| Time to Burn               |             22.74 |
+| What He Doesn't Know       |             23.32 |
++----------------------------+-------------------+
+7 rows in set (0.026 sec)
+
+--Question 21
+MariaDB [dvd]> select Movie_Title, Movie_Year from movie jOIN price ON movie.price_code = price.price_code;
++----------------------------+------------+
+| Movie_Title                | Movie_Year |
++----------------------------+------------+
+| The Cesar Family Christmas | 2014       |
+| Smokey Mountain Wildlife   | 2011       |
+| Richard Goodhope           | 2015       |
+| Beatnik Fever              | 2014       |
+| Where Hope Dies            | 2005       |
+| Time to Burn               | 2010       |
+| What He Doesn't Know       | 2013       |
++----------------------------+------------+
+7 rows in set (0.001 sec)
+
+--Question 22
+MariaDB [dvd]> select Movie_Title, Movie_Genre, Movie_Cost from movie where (Movie_Cost >= 44.99 AND Movie_Cost <= 49.99);
++--------------+-------------+------------+
+| Movie_Title  | Movie_Genre | Movie_Cost |
++--------------+-------------+------------+
+| Time to Burn | ACTION      |      45.49 |
++--------------+-------------+------------+
+1 row in set (0.030 sec)
+
+--Question 23
+MariaDB [dvd]> select Movie_Title, Price_Description, Price_Rentfee, Movie_Genre from movie JOIN Price ON movie.Price_Code = Price.Price_Code where Movie_Genre in ("COMEDY", "DRAMA", "FAMILY");
++----------------------------+-------------------+---------------+-------------+
+| Movie_Title                | Price_Description | Price_Rentfee | Movie_Genre |
++----------------------------+-------------------+---------------+-------------+
+| The Cesar Family Christmas | New Release       |             4 | FAMILY      |
+| Richard Goodhope           | New Release       |             4 | DRAMA       |
+| Beatnik Fever              | New Release       |             4 | COMEDY      |
+| Where Hope Dies            | Discount          |             2 | DRAMA       |
+| What He Doesn't Know       | Standard          |           2.5 | COMEDY      |
++----------------------------+-------------------+---------------+-------------+
+5 rows in set (0.002 sec)
+
+--Question 24
+MariaDB [dvd]> select distinct Membership.Mem_Num, Mem_FName, Mem_LName, Mem_Balance from Membership JOIN RENTAL ON Membership.Mem_Num = Rental.Mem_Num;
++---------+-----------+-----------+-------------+
+| Mem_Num | Mem_FName | Mem_LName | Mem_Balance |
++---------+-----------+-----------+-------------+
+| 102     | Tami      | Dawson    |          11 |
+| 103     | Curt      | Knight    |           6 |
+| 104     | Jamal     | Melendez  |           0 |
+| 105     | Iva       | Mcclain   |          15 |
+| 107     | Rosario   | Elliott   |           5 |
+| 110     | Lewis     | Rosales   |           0 |
+| 111     | Stacy     | Mann      |           8 |
++---------+-----------+-----------+-------------+
+7 rows in set (0.029 sec)
+
+--Question 25
+MariaDB [dvd]> select MIN(Mem_Balance) As "Minimum Balance", MAX(Mem_Balance) As "Maximum Balance", ROUND(AVG(Mem_Balance), 2) As "Average Balance" from Membership JOIN Rental ON Membership.Mem_Num = Rental.Mem_Num;
++-----------------+-----------------+-----------------+
+| Minimum Balance | Maximum Balance | Average Balance |
++-----------------+-----------------+-----------------+
+|               0 |              15 |            7.56 |
++-----------------+-----------------+-----------------+
+1 row in set (0.002 sec)
+
+--Question 26
+MariaDB [dvd]> MariaDB [dvd]> select Rental.Rent_Num, Date_Format(Rent_Date, '%d-%b-%y') As Rent_Date, Video.Vid_Num, Movie_Title, Date_Format(Detail_DueDate, '%d-%b-%y') As Detail_DueDate, Date_Format(Detail_ReturnDate, '%d-%b-%y') As Detail_DueDate from Rental JOIN DetailRental ON Rental.Rent_Num = DetailRental.Rent_Num JOIN Video On DetailRental.Vid_Num = Video.Vid_Num JOIN Movie ON Video.Movie_Num = Movie.Movie_Num where Detail_DueDate < Detail_ReturnDate;
++----------+-----------+---------+----------------------------+----------------+----------------+
+| Rent_Num | Rent_Date | Vid_Num | Movie_Title                | Detail_DueDate | Detail_DueDate |
++----------+-----------+---------+----------------------------+----------------+----------------+
+| 1003     | 02-Mar-16 | 54325   | The Cesar Family Christmas | 04-Mar-16      | 09-Mar-16      |
+| 1003     | 02-Mar-16 | 61369   | What He Doesn't Know       | 06-Mar-16      | 09-Mar-16      |
+| 1003     | 02-Mar-16 | 61388   | Where Hope Dies            | 06-Mar-16      | 09-Mar-16      |
+| 1004     | 02-Mar-16 | 34367   | Richard Goodhope           | 05-Mar-16      | 07-Mar-16      |
+| 1004     | 02-Mar-16 | 44392   | Beatnik Fever              | 05-Mar-16      | 07-Mar-16      |
++----------+-----------+---------+----------------------------+----------------+----------------+
+5 rows in set (0.002 sec)
+
+--Question 27
+MariaDB [dvd]> select Rental.Rent_Num, Date_Format(Rent_Date, '%d-%b-%y') As Rent_Date, Movie_Title, Detail_Fee from Rental JOIN DetailRental ON Rental.Rent_Num = DetailRental.Rent_Num JOIN Video On DetailRental.Vid_Num = Video.Vid_Num JOIN Movie ON Video.Movie_Num = Movie.Movie_Num where Detail_ReturnDate <= Detail_Duedate;
++----------+-----------+--------------------------+------------+
+| Rent_Num | Rent_Date | Movie_Title              | Detail_Fee |
++----------+-----------+--------------------------+------------+
+| 1001     | 01-Mar-16 | Smokey Mountain Wildlife |          2 |
+| 1001     | 01-Mar-16 | Richard Goodhope         |        3.5 |
+| 1001     | 01-Mar-16 | Time to Burn             |          2 |
+| 1002     | 01-Mar-16 | Beatnik Fever            |        3.5 |
+| 1004     | 02-Mar-16 | Smokey Mountain Wildlife |          2 |
+| 1005     | 02-Mar-16 | Smokey Mountain Wildlife |          2 |
+| 1005     | 02-Mar-16 | Beatnik Fever            |        3.5 |
+| 1006     | 02-Mar-16 | Richard Goodhope         |        3.5 |
+| 1008     | 03-Mar-16 | Richard Goodhope         |        3.5 |
++----------+-----------+--------------------------+------------+
+9 rows in set (0.001 sec)
+
+--Question 28
+MariaDB [dvd]> SELECT Movie_Num, Movie_Genre, ROUND((SELECT AVG(Movie_Cost)FROM Movie M2 WHERE M2.Movie_Genre = M1.Movie_Genre), 2 ) AS "Average Cost", Movie_Cost, ROUND(((Movie_Cost -(SELECT AVG(Movie_Cost) FROM Movie M2 WHERE M2.Movie_Genre = M1.Movie_Genre))/(SELECT AVG(Movie_Cost)  FROM Movie M2 WHERE M2.Movie_Genre = M1.Movie_Genre)) * 100, 2 ) AS "Percent Difference" FROM Movie M1;
++-----------+-------------+--------------+------------+--------------------+
+| Movie_Num | Movie_Genre | Average Cost | Movie_Cost | Percent Difference |
++-----------+-------------+--------------+------------+--------------------+
+| 1234      | FAMILY      |        39.95 |      39.95 |               0.00 |
+| 1235      | ACTION      |        52.72 |      59.95 |              13.71 |
+| 1236      | DRAMA       |        58.46 |      59.95 |               2.54 |
+| 1237      | COMEDY      |        44.12 |      29.95 |             -32.12 |
+| 1238      | DRAMA       |        58.46 |      89.95 |              53.86 |
+| 1239      | DRAMA       |        58.46 |      25.49 |             -56.40 |
+| 1245      | ACTION      |        52.72 |      45.49 |             -13.71 |
+| 1246      | COMEDY      |        44.12 |      58.29 |              32.12 |
++-----------+-------------+--------------+------------+--------------------+
+8 rows in set (0.006 sec)
+
+
+
+
